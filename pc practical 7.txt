@@ -1,0 +1,52 @@
+// Sushupti Chimote 25070521062
+
+#include <stdio.h>
+int fibonacci(int n);
+int factorial(int n);
+int main() {
+    int choice, n, i;
+    do {
+        printf("\n=== RECURSION MENU ===\n");
+        printf("1. Fibonacci Series using Recursion\n");
+        printf("2. Factorial using Recursion\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1:
+                printf("\nEnter number of terms: ");
+                scanf("%d", &n);
+                printf("Fibonacci Series: ");
+                for (i = 0; i < n; i++) {
+                    printf("%d ", fibonacci(i));
+                }
+                printf("\n");
+                break;
+            case 2:
+                printf("\nEnter a number: ");
+                scanf("%d", &n);
+                printf("Factorial of %d = %d\n", n, factorial(n));
+                break;
+            case 3:
+                printf("\nExiting program... Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    } while (choice != 3);
+    return 0;
+}
+int fibonacci(int n) {
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else
+        return (fibonacci(n - 1) + fibonacci(n - 2));
+}
+int factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    else
+        return (n * factorial(n - 1));
+}

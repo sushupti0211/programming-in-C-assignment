@@ -1,0 +1,96 @@
+// Sushupti Chimote 25070521062
+
+#include <stdio.h>
+#include <math.h>  
+int main() {
+    int choice;
+    do {
+        printf("\n=== MENU ===\n");
+        printf("1. Conditional Check (Even or Odd)\n");
+        printf("2. Switch-Case Example (Day of the Week)\n");
+        printf("3. Solve Quadratic Equation\n");
+        printf("4. Calendar Operation (Leap Year Check)\n");
+        printf("5. Digit Processing (Sum of Digits)\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch(choice) {
+            case 1: {
+                int num;
+                printf("\nEnter a number: ");
+                scanf("%d", &num);
+                if (num % 2 == 0)
+                    printf("%d is Even.\n", num);
+                else
+                    printf("%d is Odd.\n", num);
+                break;
+            }
+            case 2: {
+                int day;
+                printf("\nEnter day number (1-7): ");
+                scanf("%d", &day);
+                switch(day) {
+                    case 1: printf("Monday\n"); break;
+                    case 2: printf("Tuesday\n"); break;
+                    case 3: printf("Wednesday\n"); break;
+                    case 4: printf("Thursday\n"); break;
+                    case 5: printf("Friday\n"); break;
+                    case 6: printf("Saturday\n"); break;
+                    case 7: printf("Sunday\n"); break;
+                    default: printf("Invalid day number!\n");
+                }
+                break;
+            }
+            case 3: {
+                double a, b, c, discriminant, root1, root2;
+                printf("\nEnter coefficients a, b and c: ");
+                scanf("%lf %lf %lf", &a, &b, &c);
+                discriminant = b*b - 4*a*c;
+                if (discriminant > 0) {
+                    root1 = (-b + sqrt(discriminant)) / (2*a);
+                    root2 = (-b - sqrt(discriminant)) / (2*a);
+                    printf("Real and distinct roots: %.2lf , %.2lf\n", root1, root2);
+                } 
+                else if (discriminant == 0) {
+                    root1 = -b / (2*a);
+                    printf("Real and equal roots: %.2lf\n", root1);
+                } 
+                else {
+                    double realPart = -b / (2*a);
+                    double imagPart = sqrt(-discriminant) / (2*a);
+                    printf("Complex roots: %.2lf + %.2lfi and %.2lf - %.2lfi\n", realPart, imagPart, realPart, imagPart);
+                }
+                break;
+            }
+            case 4: {
+                int year;
+                printf("\nEnter a year: ");
+                scanf("%d", &year);
+                if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0))
+                    printf("%d is a Leap Year.\n", year);
+                else
+                    printf("%d is not a Leap Year.\n", year);
+                break;
+            }
+            case 5: {
+                int num, sum = 0, digit;
+                printf("\nEnter a number: ");
+                scanf("%d", &num);
+                int temp = num;
+                while (num != 0) { 
+                    digit = num % 10;
+                    sum += digit;
+                    num /= 10;
+                }
+                printf("Sum of digits of %d is %d\n", temp, sum);
+                break;
+            }
+            case 6:
+                printf("\nExiting program... Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    } while (choice != 6);  
+    return 0;
+}

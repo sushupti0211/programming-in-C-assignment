@@ -1,0 +1,86 @@
+// Sushupti Chimote 25070521062
+
+#include <stdio.h>
+struct Distance {
+    int km;
+    int m;
+};
+struct Student {
+    char name[50];
+    int subjects;
+    float marks[10];
+    float cgpa;
+};
+struct Distance addDistance(struct Distance d1, struct Distance d2);
+void calculateCGPA(struct Student s);
+int main() {
+    int choice;
+    do {
+        printf("\n=== STRUCTURE OPERATIONS MENU ===\n");
+        printf("1. Distance Addition\n");
+        printf("2. CGPA Calculation\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1: {
+                struct Distance d1, d2, sum;
+                printf("\nEnter first distance:\n");
+                printf("Kilometers: ");
+                scanf("%d", &d1.km);
+                printf("Meters: ");
+                scanf("%d", &d1.m);
+                printf("\nEnter second distance:\n");
+                printf("Kilometers: ");
+                scanf("%d", &d2.km);
+                printf("Meters: ");
+                scanf("%d", &d2.m);
+                sum = addDistance(d1, d2);
+                printf("\nSum of distances = %d km and %d m\n", sum.km, sum.m);
+                break;
+            }
+            case 2: {
+                struct Student s;
+                printf("\nEnter student name: ");
+                scanf(" %[^\n]", s.name);  
+                printf("Enter number of subjects: ");
+                scanf("%d", &s.subjects);
+                printf("Enter marks out of 100 for each subject:\n");
+                for (int i = 0; i < s.subjects; i++) {
+                    printf("Subject %d: ", i + 1);
+                    scanf("%f", &s.marks[i]);
+                }
+                calculateCGPA(s);
+                break;
+            }
+            case 3:
+                printf("\nExiting program... Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    } while (choice != 3);
+    return 0;
+}
+struct Distance addDistance(struct Distance d1, struct Distance d2) {
+    struct Distance sum;
+    sum.km = d1.km + d2.km;
+    sum.m = d1.m + d2.m;
+    if (sum.m >= 1000) {
+        sum.km += sum.m / 1000;
+        sum.m = sum.m % 1000;
+    }
+    return sum;
+}
+void calculateCGPA(struct Student s) {
+    float total = 0.0, percentage, cgpa;
+    for (int i = 0; i < s.subjects; i++) {
+        total += s.marks[i];
+    }
+    percentage = total / s.subjects;
+    cgpa = percentage / 9.5; 
+    printf("\nStudent Name: %s\n", s.name);
+    printf("Total Marks: %.2f\n", total);
+    printf("Average Percentage: %.2f%%\n", percentage);
+    printf("Estimated CGPA: %.2f\n", cgpa);
+}

@@ -1,0 +1,73 @@
+// Sushupti Chimote 25070521062
+
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+void sortStringsByLength();
+void circleCalculations();
+int main() {
+    int choice;
+    do {
+        printf("\n=== POINTER OPERATIONS MENU ===\n");
+        printf("1. Sort Strings by Length using Pointers\n");
+        printf("2. Calculate Area and Circumference of a Circle using Pointers\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1:
+                sortStringsByLength();
+                break;
+            case 2:
+                circleCalculations();
+                break;
+            case 3:
+                printf("\nExiting program... Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Please try again.\n");
+        }
+    } while (choice != 3);
+    return 0;
+}
+void sortStringsByLength() {
+    char str[10][100];      
+    char *ptr[10];           
+    int n, i, j;
+    printf("\nEnter number of strings (max 10): ");
+    scanf("%d", &n);
+    getchar(); /
+    printf("Enter the strings:\n")
+    for (i = 0; i < n; i++) {
+        fgets(str[i], sizeof(str[i]), stdin);
+        str[i][strcspn(str[i], "\n")] = '\0'; 
+        ptr[i] = str[i]; 
+    }
+    for (i = 0; i < n - 1; i++) {
+        for (j = i + 1; j < n; j++) {
+            if (strlen(ptr[i]) > strlen(ptr[j])) {
+                char *temp = ptr[i];
+                ptr[i] = ptr[j];
+                ptr[j] = temp;
+            }
+        }
+    }
+    printf("\nStrings sorted by length:\n");
+    for (i = 0; i < n; i++) {
+        printf("%s (Length: %lu)\n", ptr[i], strlen(ptr[i]));
+    }
+}
+void circleCalculations() {
+    float radius, area, circumference;
+    float *r, *a, *c;
+    r = &radius;
+    a = &area;
+    c = &circumference;
+    printf("\nEnter radius of the circle: ");
+    scanf("%f", r);
+    *a = M_PI * (*r) * (*r);          
+    *c = 2 * M_PI * (*r);           
+    printf("\nFor radius = %.2f\n", *r);
+    printf("Area = %.2f\n", *a);
+    printf("Circumference = %.2f\n", *c);
+}

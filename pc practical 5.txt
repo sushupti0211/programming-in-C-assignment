@@ -1,0 +1,86 @@
+// Sushupti Chimote 25070521062
+
+#include <stdio.h>
+void stringCopy(char dest[], char src[]);
+void stringConcat(char dest[], char src[]);
+int stringCompare(char str1[], char str2[]);
+int main() {
+    char str1[100], str2[100], resultStr[200];
+    int choice, result;
+    do {
+        printf("\n=== STRING OPERATIONS MENU ===\n");
+        printf("1. Copy String\n");
+        printf("2. Concatenate Strings\n");
+        printf("3. Compare Strings\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        getchar();  
+        switch (choice) {
+            case 1:
+                printf("\nEnter a string to copy: ");
+                gets(str1);
+                stringCopy(str2, str1);
+                printf("Original String: %s\n", str1);
+                printf("Copied String: %s\n", str2);
+                break;
+            case 2:
+                printf("\nEnter first string: ");
+                gets(str1);
+                printf("Enter second string: ");
+                gets(str2);
+                stringCopy(resultStr, str1);   
+                stringConcat(resultStr, str2);
+                printf("After Concatenation: %s\n", resultStr);
+                break;
+            case 3:
+                printf("\nEnter first string: ");
+                gets(str1);
+                printf("Enter second string: ");
+                gets(str2);
+                result = stringCompare(str1, str2);
+                if (result == 0)
+                    printf("Strings are equal.\n");
+                else if (result > 0)
+                    printf("First string is greater.\n");
+                else
+                    printf("Second string is greater.\n");
+                break;
+            case 4:
+                printf("\nExiting program... Goodbye!\n");
+                break;
+            default:
+                printf("\nInvalid choice! Try again.\n");
+        }
+    } while (choice != 4);
+    return 0;
+}
+void stringCopy(char dest[], char src[]) {
+    int i = 0;
+    while (src[i] != '\0') {
+        dest[i] = src[i];
+        i++;
+    }
+    dest[i] = '\0';
+}
+void stringConcat(char dest[], char src[]) {
+    int i = 0, j = 0;
+    while (dest[i] != '\0') { 
+        i++;
+    }
+    while (src[j] != '\0') { 
+        dest[i] = src[j];
+        i++;
+        j++;
+    }
+    dest[i] = '\0';
+}
+int stringCompare(char str1[], char str2[]) {
+    int i = 0;
+    while (str1[i] != '\0' && str2[i] != '\0') {
+        if (str1[i] != str2[i])
+            return str1[i] - str2[i]; 
+        i++;
+    }
+    return str1[i] - str2[i];
+}
